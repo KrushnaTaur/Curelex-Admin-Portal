@@ -1,3 +1,17 @@
+/*
+=====================================================
+PATIENT MANAGEMENT MODULE
+
+NOTE FOR BACKEND TEAM
+
+Replace static patient data with API response.
+
+Suggested API:
+GET /api/patients
+=====================================================
+*/
+
+
 let patients = [
 
 {
@@ -14,43 +28,13 @@ name:"Bob Williams",
 age:52,
 lastVisit:"Mar 12 2026",
 status:"Active"
-},
-
-{
-id:3,
-name:"Clara Nguyen",
-age:28,
-lastVisit:"Mar 10 2026",
-status:"Inactive"
-},
-
-{
-id:4,
-name:"David Kim",
-age:45,
-lastVisit:"Mar 9 2026",
-status:"Active"
-},
-
-{
-id:5,
-name:"Eva Martinez",
-age:61,
-lastVisit:"Mar 8 2026",
-status:"Active"
-},
-
-{
-id:6,
-name:"Frank Osei",
-age:39,
-lastVisit:"Feb 28 2026",
-status:"Inactive"
 }
 
 ]
 
+
 document.getElementById("searchPatient").addEventListener("input",renderPatients)
+
 
 function renderPatients(){
 
@@ -60,13 +44,12 @@ const table=document.getElementById("patientTable")
 
 table.innerHTML=""
 
+
 const filtered=patients.filter(p=>
-
 p.name.toLowerCase().includes(search) ||
-
 p.status.toLowerCase().includes(search)
-
 )
+
 
 if(filtered.length===0){
 
@@ -83,6 +66,7 @@ No patients found.
 return
 
 }
+
 
 filtered.forEach(p=>{
 

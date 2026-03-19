@@ -1,133 +1,126 @@
-let doctors = [
+/*
+=====================================================
+DOCTOR MANAGEMENT MODULE
+
+NOTE FOR BACKEND TEAM
+
+Replace static doctor list with API response.
+
+Suggested API:
+GET /api/doctors
+=====================================================
+*/
+
+
+// Sample doctors list
+// TODO: Replace with backend API
+
+const doctors = [
 
 {
-id:1,
-name:"Dr Lena Müller",
-specialization:"Dermatology",
-status:"Active"
-},
-
-{
-id:2,
-name:"Dr Sarah Chen",
+name:"Dr. Sarah Chen",
 specialization:"Cardiology",
+experience:"8 yrs",
 status:"Active"
 },
 
 {
-id:3,
-name:"Dr James Okoro",
+name:"Dr. James Okoro",
 specialization:"Neurology",
+experience:"5 yrs",
 status:"Suspended"
 },
 
 {
-id:4,
-name:"Dr Priya Sharma",
+name:"Dr. Priya Sharma",
 specialization:"Pediatrics",
+experience:"7 yrs",
 status:"Active"
 },
 
 {
-id:5,
-name:"Dr Marcus Webb",
+name:"Dr. Marcus Webb",
 specialization:"Orthopedics",
+experience:"10 yrs",
 status:"Active"
 },
 
 {
-id:6,
-name:"Dr Tomás Rivera",
-specialization:"Radiology",
+name:"Dr. Lena Müller",
+specialization:"Dermatology",
+experience:"6 yrs",
 status:"Suspended"
 }
 
-]
+];
 
-let currentTab="All"
-
-function setTab(tab){
-
-currentTab=tab
-
-document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"))
-
-event.target.classList.add("active")
-
-renderDoctors()
-
-}
-
-document.getElementById("searchDoctor").addEventListener("input",renderDoctors)
+let currentTab="All";
 
 function renderDoctors(){
 
-const search=document.getElementById("searchDoctor").value.toLowerCase()
+const table=document.getElementById("doctorTable");
+table.innerHTML="";
 
-const table=document.getElementById("doctorTable")
+const search=document
+.getElementById("searchDoctor")
+.value
+.toLowerCase();
 
-table.innerHTML=""
+doctors
+.filter(doc=>{
 
-const filtered=doctors.filter(d=>{
+const matchName=doc.name.toLowerCase().includes(search);
+const matchTab=currentTab==="All" || doc.status===currentTab;
 
-const tabMatch=currentTab==="All" || d.status===currentTab
-
-const searchMatch=
-
-d.name.toLowerCase().includes(search) ||
-
-d.specialization.toLowerCase().includes(search)
-
-return tabMatch && searchMatch
+return matchName && matchTab;
 
 })
-
-if(filtered.length===0){
-
-table.innerHTML=`
-
-<tr>
-
-<td colspan="4" style="text-align:center;padding:20px">
-No doctors found.
-</td>
-
-</tr>
-
-`
-
-return
-
-}
-
-filtered.forEach(d=>{
+.forEach(doc=>{
 
 table.innerHTML+=`
 
 <tr>
 
-<td>${d.name}</td>
+<td>${doc.name}</td>
 
-<td>${d.specialization}</td>
+<td>${doc.specialization}</td>
+
+<td>${doc.experience}</td>
 
 <td>
-<span class="status ${d.status}">
-${d.status}
+<span class="status ${doc.status}">
+${doc.status}
 </span>
 </td>
 
 <td>
-
 <button class="view-btn">View</button>
-
 </td>
 
 </tr>
 
-`
+`;
 
-})
+});
 
 }
 
-renderDoctors()
+function setTab(tab){
+
+currentTab=tab;
+
+document
+.querySelectorAll(".tab")
+.forEach(t=>t.classList.remove("active"));
+
+event.target.classList.add("active");
+
+renderDoctors();
+
+}
+
+document
+.getElementById("searchDoctor")
+.addEventListener("input",renderDoctors);
+
+renderDoctors();

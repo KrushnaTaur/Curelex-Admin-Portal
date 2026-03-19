@@ -1,7 +1,25 @@
-// CHART DATA
+/*
+=====================================================
+CURELEX ADMIN DASHBOARD
+
+NOTE FOR BACKEND TEAM
+Replace static data with API responses.
+
+Suggested API:
+GET /api/dashboard/overview
+GET /api/dashboard/recent-doctors
+=====================================================
+*/
+
+
+/* ===============================
+PATIENT ACTIVITY CHART
+=============================== */
+
+// Sample chart data
+// TODO: Replace with API data
 
 const patients=[420,380,510,470,590,620,680]
-
 const newPatients=[85,72,110,95,130,142,158]
 
 new Chart(document.getElementById("patientChart"),{
@@ -35,7 +53,13 @@ tension:0.4
 
 })
 
-// TABLE DATA
+
+/* ===============================
+RECENT DOCTOR APPLICATIONS TABLE
+=============================== */
+
+// TODO: Replace with API
+// Example endpoint: GET /api/doctors/recent
 
 const doctors=[
 

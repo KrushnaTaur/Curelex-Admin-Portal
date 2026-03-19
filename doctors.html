@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
@@ -58,10 +57,21 @@
 
 </aside>
 
+<!-- MAIN AREA -->
+
 <div class="main">
 
 <header class="topbar">
+
+<div class="header-left">
 Doctors Management
+</div>
+
+<div class="header-right">
+<div class="notification">🔔</div>
+<div class="profile">👤 Admin</div>
+</div>
+
 </header>
 
 <main class="content">
@@ -82,7 +92,9 @@ class="search-input"
 
 <div class="tabs">
 
-<button class="tab active" onclick="setTab('All')">All</button> <button class="tab" onclick="setTab('Active')">Active</button> <button class="tab" onclick="setTab('Suspended')">Suspended</button>
+<button class="tab active" onclick="setTab('All')">All</button>
+<button class="tab" onclick="setTab('Active')">Active</button>
+<button class="tab" onclick="setTab('Suspended')">Suspended</button>
 
 </div>
 
@@ -95,8 +107,9 @@ class="search-input"
 <thead>
 
 <tr>
-<th>Name</th>
+<th>Doctor</th>
 <th>Specialization</th>
+<th>Experience</th>
 <th>Status</th>
 <th>Action</th>
 </tr>
